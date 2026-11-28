@@ -25,3 +25,12 @@
   # Je kunt hier extra configuratie toevoegen voor je formulieren,
   # zoals spamfiltering of meldingen. Voor nu laten we het leeg.
   # Netlify detecteert formulieren automatisch op basis van het data-netlify attribuut.
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains"
